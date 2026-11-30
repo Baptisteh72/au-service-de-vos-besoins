@@ -5,7 +5,6 @@
 session_start();
 require_once 'connexion.php';
 
-// Redirection immédiate si l'administrateur est déjà connecté
 if (isset($_SESSION['admin_id'])) {
     header('Location: admin.php');
     exit;
@@ -23,25 +22,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (empty($identifiant) || empty($mot_de_passe)) {
         $erreur = "Veuillez remplir tous les champs.";
     } else {
-        // Requête préparée PDO (protection contre les injections SQL)
         $stmt = $pdo->prepare("SELECT id, identifiant, mot_de_passe FROM utilisateurs WHERE identifiant = :identifiant");
         $stmt->execute([':identifiant' => $identifiant]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-        // Vérification du mot de passe haché (algorithme Bcrypt)
         if ($user && password_verify($mot_de_passe, $user['mot_de_passe'])) {
-            // Régénération de l'ID de session (protection contre la fixation de session)
             session_regenerate_id(true);
             
             $_SESSION['admin_id']   = $user['id'];
             $_SESSION['admin_nom']  = $user['identifiant'];
-            // Création d'un jeton CSRF unique pour sécuriser les futures actions du CRUD
             $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+
+            // Log NoSQL : Connexion réussie
+            enregistrerLogMongo($collectionLogs, $user['identifiant'], 'CONNEXION_REUSSIE');
 
             header('Location: admin.php');
             exit;
         } else {
-            // Message volontairement générique (ne révèle pas si l'identifiant existe)
+            // Log NoSQL : Tentative de connexion échouée (sécurité)
+            enregistrerLogMongo($collectionLogs, $identifiant, 'ECHEC_CONNEXION');
             $erreur = "Identifiant ou mot de passe incorrect.";
         }
     }
@@ -49,27 +48,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 ?>
 <!DOCTYPE html>
 <html lang="fr">
-
-<!-- ==========================================================================
-     3. EN-TÊTE HTML & FEUILLE DE STYLE
-     ========================================================================== -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Connexion Admin - SARL Corentin Bazoge</title>
     <link rel="stylesheet" href="asset/css/styles.css">
 </head>
-
 <body>
-
-    <!-- ======================================================================
-         4. FORMULAIRE DE CONNEXION ADMINISTRATEUR
-         ====================================================================== -->
     <main class="container" style="max-width: 450px; margin: 5rem auto;">
         <form method="post" class="contact-form">
             <h1 style="text-align: center; color: var(--primary-color); margin-bottom: 1.5rem;">🔒 Espace Admin</h1>
             
-            <!-- Affichage des erreurs d'authentification (protégé contre XSS) -->
             <?php if ($erreur): ?>
                 <p style="color: #dc2626; font-weight: 600; margin-bottom: 1rem; text-align: center;">
                     <?= htmlspecialchars($erreur) ?>
@@ -93,6 +82,5 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </p>
         </form>
     </main>
-
 </body>
 </html>

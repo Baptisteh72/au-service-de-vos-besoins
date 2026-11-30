@@ -43,20 +43,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 ':message'   => $message
             ]);
 
-            // 2. Envoi de la notification par email à l'entrepreneur (SMTP Gmail)
+            // 2. Envoi de la notification par email à l'entrepreneur (SMTP)
             $mail = new PHPMailer(true);
             try {
                 $mail->isSMTP();
-                $mail->Host       = '://gmail.com';
+                $mail->Host       = $smtp_host;
                 $mail->SMTPAuth   = true;
-                $mail->Username   = 'bazogecorentin@gmail.com';
-                $mail->Password   = 'xxxx xxxx xxxx xxxx'; // <-- REMPLACE PAR TON MOT DE PASSE D'APPLICATION GOOGLE
+                $mail->Username   = $smtp_user;
+                $mail->Password   = $smtp_pass;
                 $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-                $mail->Port       = 587;
+                $mail->Port       = $smtp_port;
                 $mail->CharSet    = 'UTF-8';
 
-                $mail->setFrom('bazogecorentin@gmail.com', 'Site Web - Au Service de Vos Besoins');
-                $mail->addAddress('bazogecorentin@gmail.com');
+                $mail->setFrom($smtp_user, 'Site Web - Au Service de Vos Besoins');
+                $mail->addAddress($smtp_user);
                 $mail->addReplyTo($email, $nom);
 
                 $mail->isHTML(false);
@@ -69,7 +69,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
                 $mail->send();
             } catch (Exception $e) {
-                // Si l'email échoue (ex: hors ligne), on enregistre l'erreur sans bloquer la BDD
                 error_log("Erreur PHPMailer : " . $mail->ErrorInfo);
             }
 
@@ -254,7 +253,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             </div>
         </section>
-
         <!-- ==================================================================
              7. SECTION CONTACT & FORMULAIRE (AVEC VALIDATION RGPD)
              ================================================================== -->
@@ -318,7 +316,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </section>
 
     </main>
-
     <!-- ======================================================================
          8. PIED DE PAGE (FOOTER)
          ====================================================================== -->

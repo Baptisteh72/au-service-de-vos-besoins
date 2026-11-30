@@ -13,7 +13,7 @@ if (!isset($_SESSION['admin_id'])) {
 $message_flash = "";
 
 /* ==========================================================================
-   2. TRAITEMENT DES ACTIONS CRUD (UPDATE & DELETE)
+   2. TRAITEMENT DES ACTIONS CRUD (SQL + JOURNALISATION NOSQL)
    ========================================================================== */
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $csrf_recu = $_POST['csrf_token'] ?? '';
@@ -29,20 +29,45 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $nouveau_statut = ($_POST['statut_actuel'] === 'nouveau') ? 'traite' : 'nouveau';
             $stmt = $pdo->prepare("UPDATE demandes_contact SET statut = :statut WHERE id = :id");
             $stmt->execute([':statut' => $nouveau_statut, ':id' => $id]);
+
+            // Log NoSQL : Modification de statut
+            enregistrerLogMongo($collectionLogs, $_SESSION['admin_nom'], 'MODIFICATION_STATUT', [
+                'demande_id'     => $id,
+                'nouveau_statut' => $nouveau_statut
+            ]);
+
             $message_flash = "✅ Statut de la demande mis à jour.";
         } elseif ($action === 'supprimer') {
             $stmt = $pdo->prepare("DELETE FROM demandes_contact WHERE id = :id");
             $stmt->execute([':id' => $id]);
+
+            // Log NoSQL : Suppression d'une demande
+            enregistrerLogMongo($collectionLogs, $_SESSION['admin_nom'], 'SUPPRESSION_DEMANDE', [
+                'demande_id' => $id
+            ]);
+
             $message_flash = "🗑️ La demande a bien été supprimée.";
         }
     }
 }
 
 /* ==========================================================================
-   3. OPÉRATION READ (LECTURE DES DEMANDES)
+   3. OPÉRATION READ : DEMANDES (MYSQL) & LOGS D'AUDIT (MONGODB)
    ========================================================================== */
 $stmt = $pdo->query("SELECT * FROM demandes_contact ORDER BY date_envoi DESC");
 $demandes = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+$logs_recents = [];
+if ($collectionLogs !== null) {
+    try {
+        $logs_recents = $collectionLogs->find([], [
+            'sort'  => ['date' => -1],
+            'limit' => 5
+        ])->toArray();
+    } catch (Exception $e) {
+        error_log("Erreur lecture MongoDB : " . $e->getMessage());
+    }
+}
 ?>
 <!DOCTYPE html>
 <html lang="fr">
@@ -53,7 +78,7 @@ $demandes = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <link rel="stylesheet" href="asset/css/styles.css">
     <style>
         .admin-header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; flex-wrap: wrap; gap: 1rem; }
-        .table-wrapper { overflow-x: auto; background: var(--card-bg); border-radius: 12px; box-shadow: 0 6px 18px rgba(44, 82, 38, 0.08); border: 1px solid #e2d9c5; }
+        .table-wrapper { overflow-x: auto; background: var(--card-bg); border-radius: 12px; box-shadow: 0 6px 18px rgba(44, 82, 38, 0.08); border: 1px solid #e2d9c5; margin-bottom: 2.5rem; }
         table { width: 100%; border-collapse: collapse; min-width: 750px; }
         th, td { padding: 1rem; text-align: left; border-bottom: 1px solid #e2d9c5; }
         th { background-color: var(--primary-color); color: #ffffff; }
@@ -65,12 +90,9 @@ $demandes = $stmt->fetchAll(PDO::FETCH_ASSOC);
         .actions-cell { display: flex; gap: 8px; }
     </style>
 </head>
-<body></body>
- <main class="container">
+<body>
+    <main class="container">
 
-        <!-- ==================================================================
-             4. BARRE SUPÉRIEURE (BIENVENUE & DÉCONNEXION)
-             ================================================================== -->
         <div class="admin-header">
             <div>
                 <h1 style="color: var(--primary-color);">🚜 Administration - Demandes de contact</h1>
@@ -82,18 +104,13 @@ $demandes = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </div>
         </div>
 
-        <!-- ==================================================================
-             5. NOTIFICATION DE CONFIRMATION (MESSAGE FLASH)
-             ================================================================== -->
         <?php if ($message_flash): ?>
             <p style="background: #e3ebde; color: var(--primary-color); padding: 1rem; border-radius: 8px; font-weight: bold; margin-bottom: 1.5rem;">
                 <?= htmlspecialchars($message_flash) ?>
             </p>
         <?php endif; ?>
 
-        <!-- ==================================================================
-             6. TABLEAU D'AFFICHAGE DES DEMANDES (PROTECTION XSS)
-             ================================================================== -->
+        <!-- TABLEAU MYSQL : DEMANDES DE CONTACT -->
         <div class="table-wrapper">
             <table>
                 <thead>
@@ -129,7 +146,6 @@ $demandes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                     <?php endif; ?>
                                 </td>
                                 <td class="actions-cell">
-                                    <!-- Formulaire UPDATE -->
                                     <form method="post">
                                         <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
                                         <input type="hidden" name="id" value="<?= (int)$d['id'] ?>">
@@ -140,7 +156,6 @@ $demandes = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                         </button>
                                     </form>
 
-                                    <!-- Formulaire DELETE -->
                                     <form method="post" onsubmit="return confirm('Voulez-vous vraiment supprimer cette demande ?');">
                                         <input type="hidden" name="csrf_token" value="<?= $_SESSION['csrf_token'] ?>">
                                         <input type="hidden" name="id" value="<?= (int)$d['id'] ?>">
@@ -155,7 +170,39 @@ $demandes = $stmt->fetchAll(PDO::FETCH_ASSOC);
             </table>
         </div>
 
-    </main>
+         <!-- JOURNAL NOSQL (MONGODB) : HISTORIQUE DES ACTIONS -->
+        <h2 style="color: var(--primary-color); margin-bottom: 1rem;">🛡️ Journal d'audit sécurité (Base NoSQL MongoDB)</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date / Heure</th>
+                        <th>Administrateur</th>
+                        <th>Action</th>
+                        <th>Détails (JSON)</th>
+                        <th>Adresse IP</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if (empty($logs_recents)): ?>
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 1.5rem;">Aucun événement enregistré dans MongoDB.</td>
+                        </tr>
+                    <?php else: ?>
+                        <?php foreach ($logs_recents as $log): ?>
+                            <tr>
+                                <td><?= $log['date']->toDateTime()->setTimezone(new DateTimeZone('Europe/Paris'))->format('d/m/Y H:i:s') ?></td>
+                                <td><strong><?= htmlspecialchars($log['utilisateur']) ?></strong></td>
+                                <td><code><?= htmlspecialchars($log['action']) ?></code></td>
+                                <td><code><?= htmlspecialchars(json_encode($log['details'] ?? [], JSON_UNESCAPED_UNICODE)) ?></code></td>
+                                <td><?= htmlspecialchars($log['ip']) ?></td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
 
+    </main>
 </body>
 </html>
