@@ -27,7 +27,7 @@ if (floatingBtn && floatingMenu) {
         btnIcon.textContent = '☰';
         btnText.textContent = 'Menu';
     }
-
+/* Ouverture/fermeture dynamique du menu accessible */
     floatingBtn.addEventListener('click', (e) => {
         e.stopPropagation();
         const isOpen = floatingMenu.classList.toggle('open');
@@ -120,4 +120,89 @@ if (lightboxClose && lightboxModal) {
             lightboxModal.classList.remove('active');
         }
     });
+}
+/* --- D. Validation côté client et envoi asynchrone (Fetch API) --- */
+const contactForm = document.getElementById('contactForm');
+const formFeedback = document.getElementById('formFeedback');
+const submitBtn = document.getElementById('submitBtn');
+
+if (contactForm && formFeedback) {
+    contactForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const nom = document.getElementById('nom').value.trim();
+        const telephone = document.getElementById('telephone').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+        const rgpd = document.getElementById('rgpd').checked;
+
+        // 1. Contrôles de saisie côté navigateur
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const telRegex = /^[0-9\s\.\-\+]{10,20}$/;
+
+        if (nom.length < 2) {
+            afficherMessage('⚠️ Veuillez indiquer votre nom ou entreprise (2 caractères min.).', 'error');
+            return;
+        }
+        if (!emailRegex.test(email)) {
+            afficherMessage('⚠️ Veuillez saisir une adresse e-mail valide.', 'error');
+            return;
+        }
+        if (telephone !== '' && !telRegex.test(telephone)) {
+            afficherMessage('⚠️ Le numéro de téléphone saisi est invalide.', 'error');
+            return;
+        }
+        if (message.length < 10) {
+            afficherMessage('⚠️ Merci de détailler votre besoin (10 caractères min.).', 'error');
+            return;
+        }
+        if (!rgpd) {
+            afficherMessage('⚠️ Vous devez accepter la politique de confidentialité (RGPD).', 'error');
+            return;
+        }
+
+        // 2. Envoi asynchrone via l'API Fetch
+        const formData = new FormData(contactForm);
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Envoi en cours...';
+
+        try {
+            const response = await fetch('traitement_contact.php', {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (result.success) {
+                afficherMessage(result.message, 'success');
+                contactForm.reset();
+            } else {
+                afficherMessage(result.message, 'error');
+            }
+        } catch (error) {
+            afficherMessage('❌ Erreur réseau : impossible de contacter le serveur.', 'error');
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Envoyer ma demande';
+        }
+    });
+
+    function afficherMessage(texte, type) {
+        formFeedback.textContent = texte;
+        formFeedback.style.padding = '0.9rem';
+        formFeedback.style.borderRadius = '8px';
+        formFeedback.style.fontWeight = '600';
+        formFeedback.style.marginBottom = '1rem';
+
+        if (type === 'success') {
+            formFeedback.style.backgroundColor = '#dcfce7';
+            formFeedback.style.color = '#166534';
+            formFeedback.style.border = '1px solid #86efac';
+        } else {
+            formFeedback.style.backgroundColor = '#fef3c7';
+            formFeedback.style.color = '#92400e';
+            formFeedback.style.border = '1px solid #fcd34d';
+        }
+    }
 }

@@ -120,7 +120,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <div class="desktop-only">
                     <span class="header-dispo">🟢 Disponible & Réactif</span>
                     <a href="tel:0786550696" class="btn-call">
-                        <svg class="phone-icon" xmlns="http://w3.org" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <svg class="phone-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
                         </svg>
                         <span>07 86 55 06 96</span>
@@ -261,56 +261,56 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <h2>Contactez-moi</h2>
                 <p class="section-subtitle">Une question ou un besoin d'intervention ? Envoyez-moi un message ci-dessous.</p>
                 
-                <form action="#formulaire-contact" method="post" class="contact-form">
-                    <!-- Décoration brin de maïs -->
-                    <div class="corn-decor" aria-hidden="true">
-                        <svg width="65" height="85" viewBox="0 0 100 130" fill="none" xmlns="http://w3.org">
-                            <path d="M50 125V75" stroke="#2c5226" stroke-width="5" stroke-linecap="round"/>
-                            <path d="M50 105C30 98 15 75 22 50C35 65 45 85 50 105Z" fill="#4f793e"/>
-                            <path d="M50 100C70 93 85 70 78 45C65 60 55 80 50 100Z" fill="#2c5226"/>
-                            <ellipse cx="50" cy="52" rx="14" ry="30" fill="#d99b38"/>
-                            <path d="M43 32V72M50 25V79M57 32V72" stroke="#f3dfb9" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/>
-                            <path d="M38 42H62M37 52H63M38 62H62" stroke="#b87d22" stroke-width="1.5" stroke-linecap="round"/>
-                        </svg>
-                    </div>
+               <form id="contactForm" action="traitement_contact.php" method="post" class="contact-form" novalidate>
+    <!-- Décoration brin de maïs -->
+    <div class="corn-decor" aria-hidden="true">
+        <svg width="65" height="85" viewBox="0 0 100 130" fill="none" xmlns="http://w3.org">
+            <path d="M50 125V75" stroke="#2c5226" stroke-width="5" stroke-linecap="round"/>
+            <path d="M50 105C30 98 15 75 22 50C35 65 45 85 50 105Z" fill="#4f793e"/>
+            <path d="M50 100C70 93 85 70 78 45C65 60 55 80 50 100Z" fill="#2c5226"/>
+            <ellipse cx="50" cy="52" rx="14" ry="30" fill="#d99b38"/>
+            <path d="M43 32V72M50 25V79M57 32V72" stroke="#f3dfb9" stroke-width="2" stroke-linecap="round" stroke-dasharray="3 5"/>
+            <path d="M38 42H62M37 52H63M38 62H62" stroke="#b87d22" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+    </div>
 
-                    <!-- Ligne 1 : Nom & Téléphone -->
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="nom">Nom / Entreprise :</label>
-                            <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="telephone">Téléphone :</label>
-                            <input type="tel" id="telephone" name="telephone" placeholder="06 XX XX XX XX">
-                        </div>
-                    </div>
+    <!-- Ligne 1 : Nom & Téléphone -->
+    <div class="form-row">
+        <div class="form-group">
+            <label for="nom">Nom / Entreprise :</label>
+            <input type="text" id="nom" name="nom" placeholder="Votre nom" required>
+        </div>
+        <div class="form-group">
+            <label for="telephone">Téléphone :</label>
+            <input type="tel" id="telephone" name="telephone" placeholder="06 XX XX XX XX">
+        </div>
+    </div>
 
-                    <!-- Ligne 2 : Email -->
-                    <div class="form-group">
-                        <label for="email">Email :</label>
-                        <input type="email" id="email" name="email" placeholder="votre.email@exemple.fr" required>
-                    </div>
+    <!-- Ligne 2 : Email -->
+    <div class="form-group">
+        <label for="email">Email :</label>
+        <input type="email" id="email" name="email" placeholder="votre.email@exemple.fr" required>
+    </div>
 
-                    <!-- Ligne 3 : Message -->
-                    <div class="form-group">
-                        <label for="message">Votre besoin / Message :</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Décrivez votre besoin (type de bâtiment, surface, dates souhaitées...)" required></textarea>
-                    </div>
+    <!-- Ligne 3 : Message -->
+    <div class="form-group">
+        <label for="message">Votre besoin / Message :</label>
+        <textarea id="message" name="message" rows="5" placeholder="Décrivez votre besoin (type de bâtiment, surface, dates souhaitées...)" required></textarea>
+    </div>
 
-                    <!-- Case de consentement RGPD obligatoire -->
-                    <div class="form-group-rgpd">
-                        <input type="checkbox" id="rgpd" name="rgpd" required>
-                        <label for="rgpd">
-                            J'accepte que mes informations soient utilisées pour me recontacter dans le cadre de ma demande. 
-                            <a href="mentions-legales.html" target="_blank" rel="noopener">En savoir plus</a>.
-                        </label>
-                    </div>
+    <!-- Case de consentement RGPD obligatoire -->
+    <div class="form-group-rgpd">
+        <input type="checkbox" id="rgpd" name="rgpd" required>
+        <label for="rgpd">
+            J'accepte que mes informations soient utilisées pour me recontacter dans le cadre de ma demande. 
+            <a href="mentions-legales.html" target="_blank" rel="noopener">En savoir plus</a>.
+        </label>
+    </div>
 
-                    <!-- Affichage du message de confirmation ou d'erreur PHP -->
-                    <?= $message_statut ?>
+    <!-- Zone d'affichage dynamique des messages JS / Fetch -->
+     <div id="formFeedback" role="alert" aria-live="polite"></div>
 
-                    <button type="submit" class="btn-primary btn-submit">Envoyer ma demande</button>
+                 <button type="submit" id="submitBtn" class="btn-primary btn-submit">Envoyer ma demande</button>
                 </form>
             </div>
         </section>

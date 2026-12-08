@@ -1,6 +1,7 @@
 CREATE DATABASE IF NOT EXISTS `ma_base` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE `ma_base`;
 
+-- Table des administrateurs du back-office
 CREATE TABLE IF NOT EXISTS `utilisateurs` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `identifiant` VARCHAR(100) NOT NULL,
@@ -9,6 +10,7 @@ CREATE TABLE IF NOT EXISTS `utilisateurs` (
   UNIQUE KEY `uk_identifiant` (`identifiant`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Table des demandes de contact et devis (liée à utilisateurs via clé étrangère)
 CREATE TABLE IF NOT EXISTS `demandes_contact` (
   `id` INT UNSIGNED NOT NULL AUTO_INCREMENT,
   `nom` VARCHAR(150) NOT NULL,
@@ -17,7 +19,12 @@ CREATE TABLE IF NOT EXISTS `demandes_contact` (
   `message` TEXT NOT NULL,
   `statut` ENUM('nouveau', 'traite') NOT NULL DEFAULT 'nouveau',
   `date_envoi` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  PRIMARY KEY (`id`)
+  `utilisateur_id` INT UNSIGNED DEFAULT NULL,
+  PRIMARY KEY (`id`),
+  CONSTRAINT `fk_demandes_utilisateur`
+    FOREIGN KEY (`utilisateur_id`) REFERENCES `utilisateurs` (`id`)
+    ON DELETE SET NULL
+    ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Compte admin par défaut (identifiant: corentin / mot de passe: admin123)

@@ -27,8 +27,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if ($id) {
         if ($action === 'basculer_statut') {
             $nouveau_statut = ($_POST['statut_actuel'] === 'nouveau') ? 'traite' : 'nouveau';
-            $stmt = $pdo->prepare("UPDATE demandes_contact SET statut = :statut WHERE id = :id");
-            $stmt->execute([':statut' => $nouveau_statut, ':id' => $id]);
+            
+            // Mise à jour du statut ET enregistrement de l'ID de l'administrateur (Clé étrangère)
+            $stmt = $pdo->prepare("UPDATE demandes_contact SET statut = :statut, utilisateur_id = :admin_id WHERE id = :id");
+            $stmt->execute([
+                ':statut'   => $nouveau_statut,
+                ':admin_id' => $_SESSION['admin_id'],
+                ':id'       => $id
+            ]);
 
             // Log NoSQL : Modification de statut
             enregistrerLogMongo($collectionLogs, $_SESSION['admin_nom'], 'MODIFICATION_STATUT', [
