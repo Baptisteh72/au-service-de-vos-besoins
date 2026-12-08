@@ -21,15 +21,25 @@ try {
     die("Une erreur technique est survenue. Veuillez réessayer plus tard.");
 }
 
-// 2. Connexion MongoDB (Filess.io en prod ou Docker en local)
+// ==========================================================================
+// 2. CONNEXION À LA BASE NOSQL MONGODB (JOURNALISATION / AUDIT)
+// ==========================================================================
 $collectionLogs = null;
 $mongoUri       = getenv('MONGO_URI') ?: 'mongodb://mongodb:27017';
 $mongoDbName    = getenv('MONGO_DB') ?: 'au_service_de_vos_besoins';
+$mongoUser      = getenv('MONGO_USER') ?: '';
+$mongoPass      = getenv('MONGO_PASS') ?: '';
 
 if (file_exists(__DIR__ . '/vendor/autoload.php')) {
     require_once __DIR__ . '/vendor/autoload.php';
     try {
-        $mongoClient    = new MongoDB\Client($mongoUri);
+        $mongoOptions = [];
+        if ($mongoUser !== '') {
+            $mongoOptions['username']   = $mongoUser;
+            $mongoOptions['password']   = $mongoPass;
+            $mongoOptions['authSource'] = $mongoDbName;
+        }
+        $mongoClient    = new MongoDB\Client($mongoUri, $mongoOptions);
         $collectionLogs = $mongoClient->$mongoDbName->logs_audit;
     } catch (Exception $e) {
         error_log("Erreur de connexion MongoDB : " . $e->getMessage());
