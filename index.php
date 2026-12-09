@@ -250,7 +250,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                             <p>Tonte, débroussaillage, taille de haies et entretien complet de vos abords, cours et extérieurs.</p>
                         </div>
                     </article>
-                          </div>
+                 </div>
             </div>
         </section>
          <!-- ==================================================================
