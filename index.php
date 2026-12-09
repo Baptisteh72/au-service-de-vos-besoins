@@ -216,56 +216,29 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </div>
         </section>
 
-        <!-- ==================================================================
-             6. SECTION NOS SERVICES (GRILLE DE PRESTATIONS)
+         <!-- ==================================================================
+             6. SECTION À PROPOS & GALERIE INTERACTIVE (LOUPE + LIGHTBOX)
              ================================================================== -->
-        <section id="produits" class="products">
-            <div class="container">
-                <h2>Nos Services</h2>
-                <p class="section-subtitle">Des prestations adaptées aux exploitations agricoles, professionnels et particuliers en Sarthe</p>
-                
-                <div class="grid">
-                    <!-- Carte 1 : Salarié Agricole -->
-                    <article class="card">
-                        <img src="img/tractor-5414037_1280.jpg" alt="Tracteur dans un champ - Salarié Agricole Sarthe" loading="lazy">
-                        <div class="card-body">
-                            <h3>Salarié Agricole</h3>
-                            <p>Accompagnement, conduite d'engins et renfort polyvalent pour vos travaux agricoles saisonniers ou réguliers en Sarthe.</p>
-                        </div>
-                    </article>
-
-                    <!-- Carte 2 : Nettoyage de bâtiments -->
-                    <article class="card">
-                        <img src="img/4d03091f-1780-4562-8bb7-b3486e60a8fd.jpg" alt="Nettoyage haute pression de poulailler et bâtiment agricole" loading="lazy">
-                        <div class="card-body">
-                            <h3>Nettoyage de vos bâtiments</h3>
-                            <p>Nettoyage haute pression, lavage et désinfection rigoureuse de vos poulaillers, élevages et bâtiments agricoles.</p>
-                        </div>
-                    </article>
-
-                    <!-- Carte 3 : Entretien d'espaces verts -->
-                    <article class="card">
-                        <img src="img/jardinier-taille-haie-1536x927.jpg" alt="Taille de haie - Entretien d'espaces verts 72" loading="lazy">
-                        <div class="card-body">
-                            <h3>Entretien d'espaces verts</h3>
-                            <p>Tonte, débroussaillage, taille de haies et entretien complet de vos abords, cours et extérieurs.</p>
-                        </div>
-                    </article>
+        <section id="apropos" class="about">
+            <div class="container about-grid">
+                <div class="about-text">
+                    <h2>Une passion pour l'agriculture et l'entretien de vos poulaillers</h2>
+                    <p>Je suis un jeune entrepreneur doté de solides compétences dans le domaine de l'agriculture à <strong>Saint-Jean-de-la-Motte (72510)</strong>. Rigoureux et équipé, je saurai être à l'écoute de toutes vos exigences pour vous garantir un travail soigné en <strong>Sarthe (72)</strong> et alentours (La Flèche, Le Lude, Sablé-sur-Sarthe, Le Mans).</p>
+                    <ul class="about-list">
+                        <li>✔ Intervention rapide et flexible</li>
+                        <li>✔ Travail soigné et respect des normes d'hygiène</li>
+                        <li>✔ À l'écoute des besoins de chaque exploitation</li>
+                    </ul>
                 </div>
-            </div>
-        </section>
 
-        <!-- ==================================================================
-             7. SECTION À PROPOS (SEO LOCAL & ZONE D'INTERVENTION)
-             ================================================================== -->
-        <section id="apropos" class="about-section" style="padding: 4rem 0; background-color: #f9fafb;">
-            <div class="container">
-                <h2>À propos de la SARL Corentin Bazoge</h2>
-                <p class="section-subtitle">Un partenaire de confiance au service des exploitants agricoles et particuliers du 72</p>
-                <div class="about-content" style="max-width: 800px; margin: 0 auto; line-height: 1.7;">
-                    <p>Basée à <strong>Saint-Jean-de-la-Motte (72510)</strong>, l'entreprise <strong>Au Service de Vos Besoins</strong> accompagne les agriculteurs, éleveurs, entreprises et particuliers pour leurs travaux quotidiens ou ponctuels.</p>
-                    <p style="margin-top: 1rem;">Polyvalent et équipé, j'interviens rapidement pour le <strong>remplacement ou le renfort en tant que salarié agricole</strong>, le <strong>nettoyage haute pression de poulaillers et bâtiments d'élevage</strong>, ainsi que pour l'<strong>entretien de vos espaces verts</strong> (tonte, débroussaillage, taille de haies).</p>
-                    <p style="margin-top: 1rem;"><strong>Zone d'intervention :</strong> Saint-Jean-de-la-Motte, La Flèche, Le Lude, Mansigné, Cérans-Foulletourte, Sablé-sur-Sarthe, Le Mans et l'ensemble du département de la <strong>Sarthe (72)</strong>.</p>
+                <div class="about-img">
+                    <div class="zoom-container" id="zoomContainer">
+                        <img src="img/IMG_0012.jpeg" alt="Flyer de présentation SARL Corentin Bazoge" class="about-main-photo" id="zoomImg" loading="lazy">
+                        <div class="loupe-lens" id="loupeLens"></div>
+                        <span class="zoom-hint">🔍 Survolez ou cliquez pour agrandir</span>
+                    </div>
+
+                    <img src="img/corentin.jpg" alt="Portrait Corentin Bazoge" class="logo-coin" loading="lazy">
                 </div>
             </div>
         </section>
