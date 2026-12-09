@@ -215,9 +215,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             </div>
         </section>
+          <!-- ==================================================================
+             6. SECTION NOS SERVICES (GRILLE DE PRESTATIONS)
+             ================================================================== -->
+               <section id="produits" class="products">
+            <div class="container">
+                <h2>Nos Services</h2>
+                <p class="section-subtitle">Des prestations adaptées aux exploitations agricoles, professionnels et particuliers en Sarthe</p>
+                
+                <div class="grid">
+                    <!-- Carte 1 : Salarié Agricole -->
+                    <article class="card">
+                        <img src="img/tractor-5414037_1280.jpg" alt="Tracteur dans un champ - Salarié Agricole Sarthe" loading="lazy">
+                        <div class="card-body">
+                            <h3>Salarié Agricole</h3>
+                            <p>Accompagnement, conduite d'engins et renfort polyvalent pour vos travaux agricoles saisonniers ou réguliers en Sarthe.</p>
+                        </div>
+                    </article>
 
+                    <!-- Carte 2 : Nettoyage de bâtiments -->
+                    <article class="card">
+                        <img src="img/4d03091f-1780-4562-8bb7-b3486e60a8fd.jpg" alt="Nettoyage haute pression de poulailler et bâtiment agricole" loading="lazy">
+                        <div class="card-body">
+                            <h3>Nettoyage de vos bâtiments</h3>
+                            <p>Nettoyage haute pression, lavage et désinfection rigoureuse de vos poulaillers, élevages et bâtiments agricoles.</p>
+                        </div>
+                    </article>
+
+                    <!-- Carte 3 : Entretien d'espaces verts -->
+                    <article class="card">
+                        <img src="img/jardinier-taille-haie-1536x927.jpg" alt="Taille de haie - Entretien d'espaces verts 72" loading="lazy">
+                        <div class="card-body">
+                            <h3>Entretien d'espaces verts</h3>
+                            <p>Tonte, débroussaillage, taille de haies et entretien complet de vos abords, cours et extérieurs.</p>
+                        </div>
+                    </article>
+                          </div>
+            </div>
+        </section>
          <!-- ==================================================================
-             6. SECTION À PROPOS & GALERIE INTERACTIVE (LOUPE + LIGHTBOX)
+             7. SECTION À PROPOS & GALERIE INTERACTIVE (LOUPE + LIGHTBOX)
              ================================================================== -->
         <section id="apropos" class="about">
             <div class="container about-grid">
