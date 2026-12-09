@@ -27,6 +27,6 @@ CREATE TABLE IF NOT EXISTS `demandes_contact` (
     ON UPDATE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Compte admin par défaut (identifiant: corentin / mot de passe: admin123)
+-- Compte admin par défaut (identifiant: corentin / mot de passe:secret)
 INSERT INTO `utilisateurs` (`identifiant`, `mot_de_passe`) VALUES
 ('corentin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');

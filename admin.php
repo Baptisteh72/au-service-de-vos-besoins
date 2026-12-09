@@ -82,6 +82,12 @@ if ($collectionLogs !== null) {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Tableau de Bord Admin - SARL Corentin Bazoge</title>
     <link rel="stylesheet" href="asset/css/styles.css">
+    <!-- Favicons -->
+<link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96">
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link rel="shortcut icon" href="img/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
+<link rel="manifest" href="img/site.webmanifest">
     <style>
         .admin-header { display: flex; justify-content: space-between; align-items: center; padding: 1.5rem 0; flex-wrap: wrap; gap: 1rem; }
         .table-wrapper { overflow-x: auto; background: var(--card-bg); border-radius: 12px; box-shadow: 0 6px 18px rgba(44, 82, 38, 0.08); border: 1px solid #e2d9c5; margin-bottom: 2.5rem; }
