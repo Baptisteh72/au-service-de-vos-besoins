@@ -249,7 +249,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <span class="zoom-hint">🔍 Survolez ou cliquez pour agrandir</span>
                     </div>
 
-                    <img src="img/1744411d-245c-4291-b9b4-d89781ec10d1.jpg" alt="Portrait Corentin Bazoge" class="logo-coin">
+                    <img src="img/corentin.jpg" alt="Portrait Corentin Bazoge" class="logo-coin">
                 </div>
             </div>
         </section>
