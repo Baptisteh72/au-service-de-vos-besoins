@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin.php
+Disallow: /login.php
+Disallow: /logout.php
+Disallow: /traitement_contact.php
+
+Sitemap: https://www.corentin-bazoge.fr/sitemap.xml
