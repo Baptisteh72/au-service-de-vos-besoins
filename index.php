@@ -119,11 +119,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 <!-- Actions visibles uniquement sur ordinateur (>= 900px) -->
                 <div class="desktop-only">
                     <span class="header-dispo">🟢 Disponible & Réactif</span>
-                    <a href="tel:0786550696" class="btn-call">
+                    <a href="tel:0786540696" class="btn-call">
                         <svg class="phone-icon" xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                             <path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
                         </svg>
-                        <span>07 86 55 06 96</span>
+                        <span>07 86 54 06 96</span>
                     </a>
                 </div>
 
@@ -143,11 +143,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <!-- Actions basculées dans le menu sur mobile (< 900px) -->
                         <div class="mobile-only">
                             <span class="header-dispo">🟢 Disponible & Réactif</span>
-                            <a href="tel:0786550696" class="btn-call">
+                            <a href="tel:0786540696" class="btn-call">
                                 <svg class="phone-icon" xmlns="http://w3.org" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                                     <path d="M6.62 10.79a15.053 15.053 0 0 0 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/>
                                 </svg>
-                                <span>07 86 55 06 96</span>
+                                <span>07 86 54 06 96</span>
                             </a>
                         </div>
                     </nav>
@@ -325,7 +325,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <p>
                  Adresse : La Sinelière, 72510 Saint-Jean-de-la-Motte | 
                 ✉️ Mail : <a href="mailto:bazogecorentin@gmail.com" style="color: inherit;">bazogecorentin@gmail.com</a> | 
-                📞 Tél : <a href="tel:0786550696" style="color: inherit;">07 86 55 06 96</a>
+                📞 Tél : <a href="tel:0786540696" style="color: inherit;">07 86 54 06 96</a>
             </p>
             <p class="footer-copy">
                 &copy; 2026 Au Service de Vos Besoins - Tous droits réservés | 

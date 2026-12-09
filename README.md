@@ -1,16 +1,18 @@
 # 🚜 Au Service de Vos Besoins — Site Vitrine & Espace d'Administration
 
-🌐 **Site en ligne :** [https://au-service-de-vos-besoins.onrender.com/index.php](https://au-service-de-vos-besoins.onrender.com/index.php)
+🌐 **Site officiel en ligne :** [https://corentin-bazoge.fr](https://corentin-bazoge.fr)
 
-Application web full-stack réalisée dans le cadre de la préparation au **Titre Professionnel Développeur Web et Web Mobile (DWWM — Niveau 5)**.
+Application web full-stack réalisée et déployée en production pour un client réel dans le cadre de la préparation au **Titre Professionnel Développeur Web et Web Mobile (DWWM — Niveau 5)**.
 
 Ce projet présente les prestations de la **SARL Corentin Bazoge** (travaux agricoles, nettoyage haute pression de bâtiments agricoles et entretien d'espaces verts en Sarthe) et intègre un back-office sécurisé pour la gestion des demandes de devis avec journalisation d'audit NoSQL.
 
 ---
 
-## 🚀 Déploiement en production
-* **Application Web (Conteneur Docker) :** Hébergée sur [Render](https://render.com) — accessible sur [https://au-service-de-vos-besoins.onrender.com/index.php](https://au-service-de-vos-besoins.onrender.com/index.php) avec certificat SSL/TLS (HTTPS) automatique et déploiement continu depuis GitHub.
+## 🚀 Déploiement & Infrastructure en Production
+* **Nom de domaine & Sécurité :** Accessible sur [https://corentin-bazoge.fr](https://corentin-bazoge.fr) avec certificat SSL/TLS (HTTPS) automatique.
+* **Application Web (Conteneur Docker) :** Hébergée sur [Render](https://render.com) avec déploiement continu (CI/CD) depuis GitHub.
 * **Bases de données (MySQL 8.0 & MongoDB) :** Hébergées au sein de l'Union Européenne sur [Filess.io](https://filess.io).
+* **Conformité légale :** Mentions légales conformes à la loi LCEN (SIRET, RCS, capital social) et gestion du consentement RGPD.
 
 ---
 
