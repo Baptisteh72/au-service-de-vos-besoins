@@ -88,12 +88,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <title>Salarié Agricole, Nettoyage Poulaillers & Espaces Verts (Sarthe 72) | Corentin Bazoge</title>
     <meta name="description" content="SARL Corentin Bazoge à Saint-Jean-de-la-Motte (72) : salarié agricole, nettoyage haute pression de poulaillers et bâtiments agricoles, entretien d'espaces verts en Sarthe.">
     <meta name="robots" content="index, follow">
-    <!-- Favicons -->
-<link rel="icon" type="image/png" href="img/favicon-96x96.png" sizes="96x96">
-<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
-<link rel="shortcut icon" href="img/favicon.ico">
-<link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png">
-<link rel="manifest" href="img/site.webmanifest">
+<!-- Favicons -->
+<link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96">
+<link rel="shortcut icon" href="/favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
     
     <!-- URL Canonique -->
 <link rel="canonical" href="https://corentin-bazoge.fr">
